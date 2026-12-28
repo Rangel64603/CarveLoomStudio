@@ -1,0 +1,66 @@
+CarveLoom Studio License 1.0
+Copyright (c) 2026 Rangel Strashimirov. All rights reserved.
+
+CarveLoom Studio is source-available software. It is not distributed under an
+open-source license. This license applies to the application code, artwork,
+documentation and release builds unless a file says otherwise.
+
+1. Linux is free
+
+You may run CarveLoom Studio on Linux free of charge, for personal or commercial
+use, including after the 30-day trial period shown on other platforms. You may
+read, clone and modify the source code for your own use on Linux.
+
+2. Windows, macOS and Android
+
+The Windows, macOS and Android builds may be evaluated free of charge for 30
+days from first launch. After that period, continued use requires a valid
+license key purchased from the publisher. The app checks a license key offline
+and stores it on the user's device. A license key is a personal, non-exclusive
+right to use the paid builds; it may not be sold, published or shared as a
+public activation key without the publisher's written permission.
+
+3. Redistribution
+
+You may not redistribute binaries of CarveLoom Studio, modified or unmodified,
+except by downloading or linking to the official releases published by the
+publisher, or with the publisher's prior written permission. You may not remove
+or circumvent the license screen, trial check, copyright notices or the notices
+of third-party components.
+
+4. Name and marks
+
+No trademark or branding rights are granted. You may refer factually to
+"CarveLoom Studio" when describing the software, but you may not use its name or
+logo for a modified product or in a way that suggests endorsement.
+
+5. Third-party components
+
+CarveLoom Studio includes third-party packages, fonts and libraries. They remain
+under their own licenses. Their notices are reproduced in
+THIRD_PARTY_NOTICES.md, in the application's license screen and in the source
+tree. Nothing in this license limits the rights those licenses grant.
+
+6. No warranty; laser safety
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR
+A PARTICULAR PURPOSE AND NON-INFRINGEMENT. IN NO EVENT SHALL THE AUTHOR BE LIABLE
+FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+OR OTHER DEALINGS IN THE SOFTWARE.
+
+The software controls a laser. The user is responsible for laser safety, fire
+safety, correct machine configuration, eye protection, ventilation and
+supervision. Never operate the laser unattended. The author does not accept
+liability for injury, fire, property damage or lost work.
+
+7. Termination
+
+This license ends automatically if you materially breach these terms. Sections
+1, 4, 5, 6 and 7 survive termination. The free Linux permission and any valid
+paid license remain in effect for copies obtained in compliance with this
+license.
+
+Contact: Rangel.Strashimirov@gmail.com
+Project: https://github.com/Rangel64603/carveloom-studio

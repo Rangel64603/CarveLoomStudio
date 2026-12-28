@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CarveLoom Studio
+Comment=Laser engraving control and 3D relief studio
+Comment[bg]=Студио за лазерно гравиране и 3D релеф
+Exec=/opt/carveloom-studio/carveloom_studio
+Icon=carveloom-studio
+Terminal=false
+Categories=Graphics;Engineering;
+StartupWMClass=com.carveloom.carveloom_studio
