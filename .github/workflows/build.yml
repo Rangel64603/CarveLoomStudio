@@ -87,7 +87,10 @@ jobs:
 
   linux:
     name: Linux
-    runs-on: ubuntu-latest
+    # Keep the desktop build on an older Ubuntu base: ubuntu-latest moved to a
+    # newer GLIBC than Linux Mint 22 / Ubuntu 24.04 provides, so the binaries
+    # could not start there. Ubuntu 22.04 produces packages usable on Mint 21+.
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v7
       - run: |
