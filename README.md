@@ -219,8 +219,8 @@ Prerequisites:
 
 - Flutter **3.50.3** (Dart 3.14) or a compatible newer stable.
 - Android: Android SDK 36, JDK 17 or 21.
-- Linux: `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`, and
-  the usual Flutter Linux desktop dependencies.
+- Linux: `clang`, `cmake`, `ninja-build`, `pkg-config`, `libgtk-3-dev`,
+  `patchelf`, and the usual Flutter Linux desktop dependencies.
 - Windows: Visual Studio 2022 with "Desktop development with C++".
 - macOS: Xcode with command-line tools.
 

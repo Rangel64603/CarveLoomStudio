@@ -137,7 +137,7 @@ The normal dependencies for Ubuntu/Mint are:
 ```bash
 sudo apt-get update
 sudo apt-get install -y clang cmake ninja-build pkg-config \
-  libgtk-3-dev liblzma-dev
+  libgtk-3-dev liblzma-dev patchelf
 ```
 
 ### Linux packages

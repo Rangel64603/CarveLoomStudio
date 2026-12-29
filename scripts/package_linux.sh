@@ -14,6 +14,26 @@ if [ ! -x "$BUNDLE/carveloom_studio" ]; then
   echo "Build first: flutter build linux --release" >&2
   exit 1
 fi
+PATCHELF="${PATCHELF:-patchelf}"
+if ! command -v "$PATCHELF" >/dev/null 2>&1; then
+  echo "patchelf is required to make the Linux bundle relocatable (Ubuntu: sudo apt install patchelf)." >&2
+  exit 1
+fi
+
+fix_rpaths() {
+  local app="$1"
+  local lib
+  # Flutter's Linux plugins can retain absolute build directories in their
+  # RUNPATH. Replace them with $ORIGIN so the shipped bundle finds its own
+  # shared libraries wherever it is extracted or installed.
+  for lib in libplatform_serial_plugin.so liburl_launcher_linux_plugin.so; do
+    if [ -f "$app/lib/$lib" ]; then
+      "$PATCHELF" --set-rpath '$ORIGIN' "$app/lib/$lib"
+    fi
+  done
+  "$PATCHELF" --set-rpath '$ORIGIN/lib' "$app/carveloom_studio"
+}
+
 mkdir -p "$OUT"
 STAGE="$(mktemp -d)"
 trap 'rm -rf "$STAGE"' EXIT
@@ -25,6 +45,7 @@ cp "$ROOT/LICENSE" "$ROOT/README.md" "$ROOT/docs/SAFETY.md" "$ROOT/THIRD_PARTY_N
 cp "$ROOT/docs/legal/privacy-policy.md" "$STAGE/$ARCHIVE/"
 cp "$ROOT/packaging/linux/carveloom-studio.desktop" "$STAGE/$ARCHIVE/"
 cp "$ROOT/assets/branding/app_icon.png" "$STAGE/$ARCHIVE/carveloom-studio.png"
+fix_rpaths "$STAGE/$ARCHIVE"
 tar -C "$STAGE" -czf "$OUT/$ARCHIVE.tar.gz" "$ARCHIVE"
 SHA_TAR="$(sha256sum "$OUT/$ARCHIVE.tar.gz" | awk '{print $1}')"
 
@@ -41,6 +62,7 @@ cp "$ROOT/packaging/linux/carveloom-studio.desktop" "$DEB/usr/share/applications
 cp "$ROOT/assets/branding/app_icon.png" "$DEB/usr/share/icons/hicolor/512x512/apps/carveloom-studio.png"
 cp "$ROOT/LICENSE" "$ROOT/README.md" "$ROOT/docs/SAFETY.md" "$ROOT/THIRD_PARTY_NOTICES.md" "$DEB/usr/share/doc/carveloom-studio/"
 cp "$ROOT/docs/legal/privacy-policy.md" "$DEB/usr/share/doc/carveloom-studio/"
+fix_rpaths "$DEB/opt/carveloom-studio"
 cat > "$DEB/DEBIAN/control" <<EOF
 Package: carveloom-studio
 Version: $VERSION
