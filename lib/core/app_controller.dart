@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../licensing/access_service.dart';
+import '../licensing/google_play_billing_controller.dart';
 import '../models/job_models.dart';
 import '../models/machine_profile.dart';
 import 'app_info.dart';
@@ -49,6 +50,7 @@ class AppController extends ChangeNotifier {
   late MachineProfile _profile;
   AccessInfo _accessInfo;
   Timer? _accessTimer;
+  GooglePlayBillingController? _billing;
 
   String get localeCode => _localeCode;
   Locale get locale => Locale(_localeCode);
@@ -59,6 +61,14 @@ class AppController extends ChangeNotifier {
   bool get isOnTrial => _accessInfo.isTrial;
   int get trialDaysRemaining => _accessInfo.remainingDays;
   bool get isLicensed => _accessInfo.isLicensed;
+  GooglePlayBillingController? get billing => _billing;
+
+  set billing(GooglePlayBillingController? value) {
+    if (identical(_billing, value)) return;
+    _billing?.dispose();
+    _billing = value;
+    notifyListeners();
+  }
 
   String _initialLocale() {
     final saved = _preferences.getString(_localeKey);
@@ -114,6 +124,24 @@ class AppController extends ChangeNotifier {
     return result;
   }
 
+  Future<bool> activateGooglePlayPurchase({
+    required String productId,
+    required String orderId,
+    required DateTime purchasedAt,
+  }) async {
+    final result = await _accessService.activateGooglePlayPurchase(
+      productId: productId,
+      orderId: orderId,
+      purchasedAt: purchasedAt,
+    );
+    if (!result.success || result.access == null) return false;
+    _accessInfo = result.access!;
+    _accessTimer?.cancel();
+    _accessTimer = null;
+    notifyListeners();
+    return true;
+  }
+
   bool _sameAccess(AccessInfo a, AccessInfo b) =>
       a.kind == b.kind &&
       a.remainingDays == b.remainingDays &&
@@ -122,6 +150,8 @@ class AppController extends ChangeNotifier {
   @override
   void dispose() {
     _accessTimer?.cancel();
+    _billing?.dispose();
+    _billing = null;
     super.dispose();
   }
 }

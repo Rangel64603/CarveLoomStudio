@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
@@ -11,6 +12,7 @@ import 'app.dart';
 import 'core/app_controller.dart';
 import 'core/app_info.dart';
 import 'licensing/access_service.dart';
+import 'licensing/google_play_billing_controller.dart';
 import 'services/design_controller.dart';
 import 'services/machine_controller.dart';
 
@@ -32,6 +34,14 @@ Future<void> main() async {
     freeOnLinux: freeOnLinux,
     systemLocale: WidgetsBinding.instance.platformDispatcher.locale,
   );
+  GooglePlayBillingController? billing;
+  if (!kIsWeb && Platform.isAndroid) {
+    billing = GooglePlayBillingController(
+      onPurchase: app.activateGooglePlayPurchase,
+    );
+    app.billing = billing;
+    unawaited(billing.initialize());
+  }
   runApp(
     MultiProvider(
       providers: [

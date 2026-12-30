@@ -38,6 +38,14 @@ class AppInfo {
   /// Ed25519 public key (raw, 32 bytes, base64url) for offline licences.
   static const String licencePublicKey = 'KVB4hzJRPZgtebaYpbFsrKnDrRko2U3qVIzG4fY5jNg';
 
+  /// One-time managed product in Google Play Console. It is intentionally
+  /// overridable at build time so the Play product ID can be changed without
+  /// rebuilding the licensing code.
+  static const String playLicenseProductId = String.fromEnvironment(
+    'CARVELOOM_PLAY_PRODUCT_ID',
+    defaultValue: 'carveloom_studio_license',
+  );
+
   static const List<String> supportedLanguageCodes = [
     'en',
     'bg',

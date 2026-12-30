@@ -23,8 +23,10 @@ class LicenseActivation {
 /// Offline trial and licence store.
 ///
 /// Privacy: the files below stay in the app's private support directory. The
-/// service never opens a network connection and does not use any device or
-/// account identifier.
+/// service itself never opens a network connection and does not use any device
+/// or account identifier. Google Play purchases are handled by the separate
+/// billing controller on Android; only the resulting local entitlement is stored
+/// here.
 class AccessService {
   AccessService({
     required this.freeOnLinux,
@@ -36,6 +38,7 @@ class AccessService {
 
   static const String trialFileName = 'trial_v1.json';
   static const String licenseFileName = 'license_cls1.txt';
+  static const String playPurchaseFileName = 'play_purchase_v1.json';
   static const String productKey = 'carveloom.studio';
 
   final bool freeOnLinux;
@@ -73,7 +76,7 @@ class AccessService {
         await _writeTrial(trial);
       }
 
-      final license = await _loadLicense();
+      final license = await _loadLicense() ?? await _loadPlayPurchase();
       if (license != null) {
         _info = AccessInfo(kind: AccessKind.licensed, license: license);
         return _info;
@@ -113,7 +116,7 @@ class AccessService {
       if (_info.isLicensed || _info.kind == AccessKind.free) {
         if (_info.isLicensed) return _info;
       }
-      final license = await _loadLicense();
+      final license = await _loadLicense() ?? await _loadPlayPurchase();
       if (license != null) {
         _info = AccessInfo(kind: AccessKind.licensed, license: license);
         return _info;
@@ -135,6 +138,53 @@ class AccessService {
       final file = File('${supportDirectory.path}/$licenseFileName');
       await file.writeAsString(rawKey.trim(), flush: true);
       _info = AccessInfo(kind: AccessKind.licensed, license: result.payload);
+      return LicenseActivation.success(_info);
+    } catch (_) {
+      return const LicenseActivation.failure(LicenseError.invalidFormat);
+    }
+  }
+
+  /// Stores the entitlement for a completed Google Play one-time purchase.
+  ///
+  /// Google Play itself remains the authority for the purchase. This local
+  /// record lets the licensed app work offline after Google Play has confirmed
+  /// the purchase, and lets the normal licence UI show a lifetime licence.
+  Future<LicenseActivation> activateGooglePlayPurchase({
+    required String productId,
+    required String orderId,
+    required DateTime purchasedAt,
+  }) async {
+    if (productId != AppInfo.playLicenseProductId) {
+      return const LicenseActivation.failure(LicenseError.wrongProduct);
+    }
+    final trimmedOrderId = orderId.trim();
+    if (trimmedOrderId.isEmpty) {
+      return const LicenseActivation.failure(LicenseError.invalidFormat);
+    }
+    try {
+      await supportDirectory.create(recursive: true);
+      final file = File('${supportDirectory.path}/$playPurchaseFileName');
+      final temp = File('${file.path}.tmp');
+      final purchasedUtc = purchasedAt.toUtc();
+      await temp.writeAsString(
+        jsonEncode({
+          'product': AppInfo.name,
+          'productId': productId,
+          'orderId': trimmedOrderId,
+          'purchasedAt': purchasedUtc.toIso8601String(),
+        }),
+        flush: true,
+      );
+      await temp.rename(file.path);
+      _info = AccessInfo(
+        kind: AccessKind.licensed,
+        license: LicensePayload(
+          id: trimmedOrderId,
+          plan: 'lifetime',
+          issued: purchasedUtc,
+          licensee: 'Google Play',
+        ),
+      );
       return LicenseActivation.success(_info);
     } catch (_) {
       return const LicenseActivation.failure(LicenseError.invalidFormat);
@@ -182,6 +232,31 @@ class AccessService {
     final key = await file.readAsString();
     final result = await verifier.verify(key);
     return result.valid ? result.payload : null;
+  }
+
+  Future<LicensePayload?> _loadPlayPurchase() async {
+    final file = File('${supportDirectory.path}/$playPurchaseFileName');
+    if (!await file.exists()) return null;
+    try {
+      final decoded = jsonDecode(await file.readAsString());
+      if (decoded is! Map<String, dynamic>) return null;
+      if (decoded['product'] != AppInfo.name) return null;
+      if (decoded['productId'] != AppInfo.playLicenseProductId) return null;
+      final orderId = (decoded['orderId'] as String? ?? '').trim();
+      if (orderId.isEmpty) return null;
+      final purchasedAt = DateTime.tryParse(
+        decoded['purchasedAt'] as String? ?? '',
+      );
+      if (purchasedAt == null) return null;
+      return LicensePayload(
+        id: orderId,
+        plan: 'lifetime',
+        issued: purchasedAt.toUtc(),
+        licensee: 'Google Play',
+      );
+    } catch (_) {
+      return null;
+    }
   }
 
   AccessInfo _computeTrial(_TrialState trial, DateTime effectiveNow) {

@@ -139,4 +139,57 @@ void main() {
     expect(activation.success, isFalse);
     expect(activation.error, LicenseError.invalidFormat);
   });
+
+  test('a Google Play purchase unlocks and survives a restart', () async {
+    final dir = await Directory.systemTemp.createTemp('carveloom_play_');
+    addTearDown(() => dir.delete(recursive: true));
+    var now = DateTime.utc(2026, 1, 1);
+    final service = AccessService(
+      freeOnLinux: false,
+      supportDirectory: dir,
+      clock: () => now,
+    );
+    await service.initialize();
+    now = now.add(const Duration(days: 31));
+    expect((await service.refresh()).kind, AccessKind.expired);
+
+    final activation = await service.activateGooglePlayPurchase(
+      productId: AppInfo.playLicenseProductId,
+      orderId: 'GPA.1234-5678-9012-34567',
+      purchasedAt: now,
+    );
+    expect(activation.success, isTrue);
+    expect(service.info.kind, AccessKind.licensed);
+    expect(service.info.license!.id, 'GPA.1234-5678-9012-34567');
+    expect(service.info.license!.plan, 'lifetime');
+    expect(service.info.license!.licensee, 'Google Play');
+
+    final restarted = AccessService(
+      freeOnLinux: false,
+      supportDirectory: dir,
+      clock: () => now.add(const Duration(days: 100)),
+    );
+    final info = await restarted.initialize();
+    expect(info.kind, AccessKind.licensed);
+    expect(info.license!.plan, 'lifetime');
+  });
+
+  test('a Google Play receipt for another product is rejected', () async {
+    final dir = await Directory.systemTemp.createTemp('carveloom_play_bad_');
+    addTearDown(() => dir.delete(recursive: true));
+    final service = AccessService(
+      freeOnLinux: false,
+      supportDirectory: dir,
+      clock: () => DateTime.utc(2026, 1, 1),
+    );
+    await service.initialize();
+    final result = await service.activateGooglePlayPurchase(
+      productId: 'other.product',
+      orderId: 'GPA.0000',
+      purchasedAt: DateTime.utc(2026, 1, 1),
+    );
+    expect(result.success, isFalse);
+    expect(result.error, LicenseError.wrongProduct);
+    expect(service.info.kind, AccessKind.trial);
+  });
 }

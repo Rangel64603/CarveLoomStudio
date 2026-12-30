@@ -43,6 +43,7 @@ dependencies:
   url_launcher: ^6.3.3
   universal_ble: ^3.5.1
   platform_serial: ^0.2.0
+  in_app_purchase: ^3.3.2
 
 dev_dependencies:
   flutter_test:

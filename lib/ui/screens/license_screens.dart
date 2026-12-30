@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/app_controller.dart';
 import '../../core/app_info.dart';
 import '../../l10n/app_strings.dart';
+import '../../licensing/google_play_billing_controller.dart';
 import '../../licensing/license_verifier.dart';
 import '../theme/carveloom_theme.dart';
 import '../utils/links.dart';
@@ -66,6 +67,7 @@ class _ActivationCardState extends State<ActivationCard> {
   @override
   Widget build(BuildContext context) {
     final s = context.s;
+    final billing = context.watch<AppController>().billing;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -105,20 +107,25 @@ class _ActivationCardState extends State<ActivationCard> {
                   : const Icon(Icons.key_rounded, size: 18),
               label: Text(s.t('activateLicense')),
             ),
-            OutlinedButton.icon(
-              onPressed: () => openExternal(
-                context,
-                AppInfo.purchaseUrl,
-                errorText: s.t('error'),
+            if (billing == null)
+              OutlinedButton.icon(
+                onPressed: () => openExternal(
+                  context,
+                  AppInfo.purchaseUrl,
+                  errorText: s.t('error'),
+                ),
+                icon: const Icon(Icons.open_in_new_rounded, size: 17),
+                label: Text(s.t('purchase')),
               ),
-              icon: const Icon(Icons.open_in_new_rounded, size: 17),
-              label: Text(s.t('purchase')),
-            ),
           ],
         ),
+        if (billing != null) ...[
+          const SizedBox(height: 10),
+          _PlayBillingActions(billing: billing),
+        ],
         const SizedBox(height: 9),
         Text(
-          s.t('purchaseHint'),
+          s.t(billing == null ? 'purchaseHint' : 'playPurchaseHint'),
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
                 color: BrandColors.muted,
                 height: 1.35,
@@ -132,6 +139,96 @@ class _ActivationCardState extends State<ActivationCard> {
               ),
         ),
       ],
+    );
+  }
+}
+
+class _PlayBillingActions extends StatelessWidget {
+  const _PlayBillingActions({required this.billing});
+
+  final GooglePlayBillingController billing;
+
+  Widget _progress() {
+    return const SizedBox(
+      width: 16,
+      height: 16,
+      child: CircularProgressIndicator(strokeWidth: 2),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final s = context.s;
+    return AnimatedBuilder(
+      animation: billing,
+      builder: (context, _) {
+        if (billing.isLoading) {
+          return Row(
+            children: [
+              _progress(),
+              const SizedBox(width: 8),
+              Expanded(
+                child: Text(
+                  s.t('playBillingLoading'),
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                        color: BrandColors.muted,
+                      ),
+                ),
+              ),
+            ],
+          );
+        }
+        final product = billing.product;
+        final busy = billing.isBusy;
+        final buyEnabled =
+            billing.isAvailable && product != null && !busy;
+        final restoreEnabled = billing.isAvailable && !busy;
+        final message = billing.messageKey;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: 10,
+              runSpacing: 10,
+              children: [
+                FilledButton.icon(
+                  onPressed: buyEnabled ? billing.buy : null,
+                  icon: billing.isPurchasing
+                      ? _progress()
+                      : const Icon(
+                          Icons.shopping_cart_checkout_rounded,
+                          size: 18,
+                        ),
+                  label: Text(
+                    product == null
+                        ? s.t('purchase')
+                        : '${s.t('purchase')} · ${product.price}',
+                  ),
+                ),
+                OutlinedButton.icon(
+                  onPressed: restoreEnabled ? billing.restore : null,
+                  icon: billing.isRestoring
+                      ? _progress()
+                      : const Icon(Icons.restore_rounded, size: 17),
+                  label: Text(s.t('restorePurchase')),
+                ),
+              ],
+            ),
+            if (message != null) ...[
+              const SizedBox(height: 8),
+              Text(
+                s.t(message),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      color: billing.messageIsError
+                          ? BrandColors.danger
+                          : BrandColors.good,
+                      height: 1.35,
+                    ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }

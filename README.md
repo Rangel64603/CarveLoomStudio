@@ -48,8 +48,9 @@ analytics and no cloud service.
   set-origin-from-laser, limit switches, homing enable, axis inversion, jog
   speed, plus a raw GRBL command console.
 - **No ads, no tracking, no accounts.** Images and text never leave the device.
-- **Offline trial and license:** 30-day trial on Windows, macOS and Android;
-  **free on Linux**; Ed25519-verified license keys with no activation server.
+- **Trial and licensing:** 30-day trial on Windows, macOS and Android;
+  **free on Linux**; Android uses Google Play Billing for its one-time
+  license, while Windows/macOS use Ed25519-verified offline keys.
 - **Safety orientated:** confirmation before jobs, hold-to-fire laser test,
   laser-off on disconnect and clear warnings.
 
@@ -64,29 +65,36 @@ and appear on the
 | Linux Mint 22 / Ubuntu 24.04 (x86_64) | `.tar.gz` / `.deb` | **Free** |
 | Windows 10/11 (x64) | `.zip` | 30-day trial, then license |
 | macOS 12+ — Universal (Intel + Apple Silicon) | `.zip` | 30-day trial, then license |
-| Android 7.0+ | `.apk` / `.aab` | 30-day trial, then license |
+| Android 7.0+ | `.apk` / `.aab` | 30-day trial, then Google Play Billing license |
 
 > The GitHub Actions workflow produces these files on Windows, Linux, macOS and
 > Android runners.
 
-### Windows, macOS and Android licensing
+### Licensing
 
-The paid builds start a 30-day trial on first launch. After that, all main
-screens are blocked until a valid license key is entered on the license screen.
-Activation is **offline**; the app never contacts a license server.
+All paid builds start a 30-day trial on first launch. After that, the main
+screens are blocked until the license is activated. 
 
-The default **Buy license** button is configurable. In this repository it opens
-the publisher's licence mailbox. A web checkout can be substituted at build
-time:
+On Android, the one-time license is bought through Google Play Billing. The
+purchase is stored locally so the app can work offline, and it can be restored
+after reinstalling or on another device using the same Google account. Open the
+license screen and use **Restore purchase** if Google Play does not restore it
+automatically. A manually issued offline license key can still be entered as an
+alternative.
+
+Windows and macOS use offline Ed25519 license keys; they do not contact a
+license server. Their default **Buy license** button opens the publisher's
+licence mailbox or a purchase page configured at build time:
 
 ```bash
-flutter build apk --release \
+flutter build windows --release \
   --dart-define=CARVELOOM_PURCHASE_URL=https://your-checkout.example/carveloom
 ```
 
-License keys are signed with the publisher's offline Ed25519 key. See
-[docs/PUBLISHING.md](docs/PUBLISHING.md) for the issuance workflow. The private
-key is **not** in this repository.
+License keys are signed with the publisher's offline Ed25519 key. The private
+key is **not** in this repository. The Google Play product ID and Billing setup
+are documented in [docs/PLAY-BILLING.md](docs/PLAY-BILLING.md); the general
+issuance workflow is in [docs/PUBLISHING.md](docs/PUBLISHING.md).
 
 Linux builds are free and skip the trial/license gate. This is intentional, not
 a bug.
@@ -197,9 +205,12 @@ match your machine.
 - No analytics, advertising, tracker or crash-reporting SDKs.
 - No account, email address or personal profile is required to run the app.
 - Images, text and settings stay on the device.
-- The network is used for a Wi-Fi machine connection, BLE scanning/connection
-  and links you explicitly open.
-- License activation is offline.
+- The network is used for a Wi-Fi machine connection, BLE scanning/connection,
+  Google Play Billing purchases/restores on Android and links you explicitly
+  open.
+- Offline license keys are verified on the device. Google Play processes the
+  payment and account data for an Android purchase; the app stores only the
+  product/order identifier and purchase date needed to unlock the license.
 - Android cloud backup and device-to-device transfer are disabled.
 
 Read the full [privacy policy](docs/legal/privacy-policy.md) and the
@@ -232,7 +243,7 @@ flutter test
 # Linux (free)
 flutter build linux --release
 
-# Android (trial + license)
+# Android (trial + Google Play Billing)
 flutter build apk --release
 flutter build appbundle --release
 
@@ -275,7 +286,8 @@ The seed must match the public key compiled into the app. See
   `tool/screenshot_test.dart`.
 - Unit tests cover GRBL status parsing, image import/tone/alpha handling,
   G-code generation (including Z layers), STL topology/count checks, trial
-  timing, clock rollback and offline license activation.
+  timing, clock rollback, offline license activation and local Google Play
+  entitlement persistence.
 - Widget tests cover the shell, the expired-trial gate and all four tabs at
   desktop and phone width in all seven languages (no render overflows).
 - **Physical hardware was not available in this build environment.** Serial,
@@ -291,15 +303,16 @@ The seed must match the public key compiled into the app. See
 - The trial is stored locally per installation. Clearing app data or
   reinstalling can reset the trial; this is a deliberate privacy trade-off (no
   device identifiers or accounts). A valid license key can be re-entered.
-- Payment processing and store listings are publisher-operated and are not
-  included in this repository. The default purchase link is the publisher's
-  mailbox; override it with `CARVELOOM_PURCHASE_URL`. Google Play distribution
-  of a paid app needs Play Billing rather than an external key sales flow.
+- Google Play Billing is integrated for Android. The one-time product must be
+  created and activated in the publisher's Play Console; its product ID is
+  `carveloom_studio_license`. Store listings and prices are publisher-operated.
+  Windows/macOS can still use the external purchase link or offline keys.
 
 ## License and credits
 
 CarveLoom Studio is **source-available**, not OSI open-source. Linux is free;
-Windows, macOS and Android require a license after the 30-day trial. See
+Windows, macOS and Android require a license after the 30-day trial. Android
+uses Google Play Billing; Windows and macOS use offline license keys. See
 [LICENSE](LICENSE).
 
 Third-party notices and licenses are in

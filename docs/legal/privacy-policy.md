@@ -1,6 +1,6 @@
 # CarveLoom Studio Privacy Policy
 
-**Effective date:** 28 December 2026  
+**Effective date:** 30 December 2026  
 **App:** CarveLoom Studio 1.0.0  
 **Platforms:** Windows, Linux, macOS, Android  
 **Publisher:** Rangel Strashimirov  
@@ -11,7 +11,9 @@
 CarveLoom Studio is designed to work without an account and without sending
 personal data to the publisher. It has no advertising, no analytics, no
 tracking, no crash-reporting SDK and no user profile system. Images, text,
-settings and license data are processed on the device.
+settings and license data are processed on the device. On Android, license
+purchases are processed by Google Play; Google's handling of payment and
+account data is governed by Google's own privacy policy.
 
 ## 2. Data we do not collect
 
@@ -37,7 +39,9 @@ locally:
   settings;
 - trial start and last-seen timestamps;
 - an offline license key, if you activate one, and the licensee/plan details
-  contained in it.
+  contained in it;
+- on Android, a Google Play purchase order identifier and purchase timestamp,
+  if you buy the one-time license through Google Play.
 
 These items stay in the app's private storage on the device. They are not sent
 to the publisher. On Android, cloud backup and device-to-device data transfer
@@ -71,12 +75,16 @@ The app uses the network only when you:
 
 - connect to a laser controller over a local Wi-Fi TCP or WebSocket address;
 - scan for or connect to a BLE device;
+- on Android, connect to Google Play Billing to load, buy or restore the
+  one-time license;
 - tap "Buy license", a support link, the project page, the privacy-policy link
   or the safety guide.
 
-Those buttons open your default browser or mail app. The destination website or
+Those links open your default browser or mail app. The destination website or
 mail provider then applies its own privacy policy. The app itself does not send
-your artwork, usage data or personal data as part of opening a link.
+your artwork, usage data or personal data as part of opening a link. Google
+Play Billing is provided by Google; the app sends only the product/product
+identifier and purchase request needed to complete or restore the license.
 
 ## 6. License and trial
 
@@ -86,10 +94,18 @@ on the device. The trial is per installation; clearing the app's data or
 reinstalling may start a new trial. A license key can be re-entered after a
 reinstall.
 
-The default "Buy license" link opens the publisher's email app or a purchase
-page configured by the publisher. Any payment or pre-sale information you send
-through that channel is handled by the relevant email or payment provider. The
-app itself does not process card data.
+On Android you can buy the one-time license through Google Play Billing.
+Google Play processes the payment and any payment data; the app receives only
+the product, order and purchase-time information needed to unlock the license.
+The local entitlement is stored on the device so the app can work offline;
+Google Play can restore the purchase after a reinstall or on another device
+using the same Google account. A manual offline license key remains available
+as an alternative.
+
+On Windows and macOS, the default "Buy license" link opens the publisher's
+email app or a purchase page configured by the publisher. Any payment or
+pre-sale information you send through that channel is handled by the relevant
+email or payment provider. The app itself does not process card data.
 
 ## 7. Permissions
 
@@ -101,6 +117,9 @@ Depending on the platform and feature you use, the app requests:
   for BLE scans on those versions. The app does not use location for any other
   purpose.
 - **USB host access:** to communicate with a USB serial laser controller.
+- **Google Play Billing (Android):** to load, purchase and restore the
+  one-time license. Payment and account data are handled by Google Play;
+  see Google's privacy policy.
 
 File access is granted only through the system file picker to the files you
 explicitly choose. The app does not request access to all files, contacts,
@@ -115,7 +134,10 @@ children under 13 and does not knowingly collect data from children.
 
 You can delete locally stored app data by clearing the app's storage or
 uninstalling it. This removes settings, trial timestamps and the locally stored
-license key. There is no server-side account or data store to delete.
+license key and Google Play purchase record. On Android, the Google Play
+purchase remains associated with your Google account and can be restored from
+the license screen after reinstalling. There is no server-side account or data
+store operated by the publisher to delete.
 
 ## 10. Changes
 
@@ -133,7 +155,7 @@ For privacy questions, use the project page at
 
 # Декларация за поверителност на CarveLoom Studio
 
-**В сила от:** 28 декември 2026 г.  
+**В сила от:** 30 декември 2026 г.  
 **Приложение:** CarveLoom Studio 1.0.0  
 **Платформи:** Windows, Linux, macOS, Android  
 **Издател:** Rangel Strashimirov  
@@ -144,7 +166,9 @@ For privacy questions, use the project page at
 CarveLoom Studio е проектирано да работи без акаунт и без изпращане на лични
 данни към издателя. Приложението няма реклами, аналитични инструменти,
 проследяване, SDK за отчети за сривове или потребителски профили. Изображенията,
-текстът, настройките и лицензните данни се обработват на устройството.
+текстът, настройките и лицензните данни се обработват на устройството. На Android
+покупките на лиценз се обработват от Google Play; обработката на платежни и
+акаунтни данни от Google се урежда от политиката за поверителност на Google.
 
 ## 2. Данни, които не събираме
 
@@ -170,7 +194,9 @@ CarveLoom Studio е проектирано да работи без акаунт
   изключватели;
 - начална и последна дата на пробния период;
 - офлайн лицензен ключ, ако активирате такъв, и съдържащите се в него данни
-  за лицензополучател и план.
+  за лицензополучател и план;
+- на Android — идентификатор на поръчката от Google Play и дата на покупката,
+  ако купите еднократния лиценз през Google Play.
 
 Тези данни остават в частното хранилище на приложението на устройството и не се
 изпращат към издателя. На Android резервното копиране в облак и трансферът
@@ -205,13 +231,17 @@ G-код. Приложението не ги качва, не ги индекс�
 
 - се свързвате с лазерен контролер през локален Wi-Fi TCP или WebSocket адрес;
 - сканирате или се свързвате с BLE устройство;
+- на Android се свързвате с Google Play Billing, за да заредите, купите или
+  възстановите еднократния лиценз;
 - натиснете „Купи лиценз“, връзка за поддръжка, страницата на проекта, връзката
   за поверителност или ръководството за безопасност.
 
-Тези бутони отварят браузъра или имейл приложението по подразбиране. Уебсайтът
+Тези връзки отварят браузъра или имейл приложението по подразбиране. Уебсайтът
 или имейл доставчикът тогава прилага своята политика за поверителност. Самото
 приложение не изпраща ваши изображения, данни за използване или лични данни при
-отваряне на връзка.
+отваряне на връзка. Google Play Billing се предоставя от Google; приложението
+изпраща само необходимите данни за продукта и покупката, за да завърши или
+възстанови лиценза.
 
 ## 6. Лиценз и пробен период
 
@@ -221,10 +251,19 @@ G-код. Приложението не ги качва, не ги индекс�
 изтриването на данните или преинсталирането може да започне нов пробен период.
 Лицензният ключ може да се въведе отново след преинсталиране.
 
-Връзката „Купи лиценз“ по подразбиране отваря имейл приложението или страница за
-покупка, зададена от издателя. Всякаква платежна или предпродажбена информация,
-която изпратите по този канал, се обработва от съответния имейл или платежен
-доставчик. Приложението не обработва данни за карти.
+На Android можете да купите еднократния лиценз чрез Google Play Billing.
+Google Play обработва плащането и данните за него; приложението получава само
+информацията за продукта, поръчката и времето на покупката, необходима за
+отключване на лиценза. Локалното право на ползване се съхранява на устройството,
+за да работи приложението офлайн; Google Play може да възстанови покупката след
+преинсталиране или на друго устройство със същия Google акаунт. Ръчното въвеждане
+на офлайн лицензен ключ остава като алтернатива.
+
+На Windows и macOS връзката „Купи лиценз“ по подразбиране отваря имейл
+приложението или страница за покупка, зададена от издателя. Всякаква платежна
+или предпродажбена информация, която изпратите по този канал, се обработва от
+съответния имейл или платежен доставчик. Приложението не обработва данни за
+карти.
 
 ## 7. Разрешения
 
@@ -237,6 +276,9 @@ G-код. Приложението не ги качва, не ги индекс�
   местоположение за BLE сканиране в тези версии. Приложението не използва
   местоположението за други цели.
 - **USB host достъп:** за комуникация с USB сериен лазерен контролер.
+- **Google Play Billing (Android):** за зареждане, покупка и възстановяване на
+  еднократния лиценз. Платежните и акаунтните данни се обработват от Google
+  Play; вижте политиката за поверителност на Google.
 
 Достъпът до файлове се дава само чрез системния избор на файлове и само за
 файловете, които изрично изберете. Приложението не иска достъп до всички файлове,
@@ -251,8 +293,10 @@ CarveLoom Studio е технически инструмент за управл�
 
 Можете да изтриете локално съхранените данни, като изчистите хранилището на
 приложението или го деинсталирате. Това премахва настройките, датите на пробния
-период и съхранения локално лицензен ключ. Няма сървърен акаунт или сървърно
-хранилище, които да се изтриват.
+период, съхранения локално лицензен ключ и локалния запис за покупка от Google
+Play. На Android покупката в Google Play остава свързана с Google акаунта ви и
+може да се възстанови от екрана за лиценз след преинсталиране. Няма сървърен
+акаунт или сървърно хранилище, поддържани от издателя, които да се изтриват.
 
 ## 10. Промени
 

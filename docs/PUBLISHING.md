@@ -39,10 +39,14 @@ release cannot silently be debug-signed.
 
 - Linux builds: no trial and no licence gate. **Free.**
 - Windows, macOS and Android builds: a 30-day trial starts on first launch.
-  After that, the licence gate blocks the main screens until a valid key is
-  entered.
-- Licence verification is offline using Ed25519. The public key is compiled
-  into `lib/core/app_info.dart`.
+  After that, the licence gate blocks the main screens until the licence is
+  activated.
+- Android: the one-time licence is bought through Google Play Billing. The
+  product ID is `carveloom_studio_license` (overridable with
+  `--dart-define=CARVELOOM_PLAY_PRODUCT_ID=...`). See
+  [PLAY-BILLING.md](PLAY-BILLING.md).
+- Windows and macOS: licence verification is offline using Ed25519. The public
+  key is compiled into `lib/core/app_info.dart`.
 - The private seed is kept outside the repository. Pass its path with `--seed`
   when issuing keys.
 
@@ -71,26 +75,29 @@ for that public key. Generate a new key pair, replace
 
 ### Purchase link
 
-The default button opens the publisher's mail app. Replace it at build time:
+For Windows and macOS the default button opens the publisher's mail app.
+Replace it at build time:
 
 ```bash
-flutter build apk --release \
+flutter build windows --release \
   --dart-define=CARVELOOM_PURCHASE_URL=https://your-checkout.example/carveloom
 ```
 
-Apply the same define to Windows, macOS and Linux builds if wanted. For a
-Google Play paid app, use Play Billing instead of an external key flow, or
-distribute the licensed APK directly from GitHub. The current app has no
-in-app payment SDK and does not process card data.
+Android uses Google Play Billing instead of that link. The upload APK/AAB must
+be installed from a Play testing track (or Play) with the in-app product active.
+The billing controller stores a local entitlement after Google Play confirms
+the purchase, so the licensed app can work offline.
 
 ### Trial limitation
 
 The trial is stored only in the app's private storage. Clearing app data or
 reinstalling can start a new 30-day trial. This is a deliberate consequence of
 the no-account / no-device-identifier privacy design. A purchased key can be
-re-entered after reinstall. If stronger trial enforcement is required, use a
-store-managed trial or a server-side entitlement service — both change the
-privacy story and must be disclosed.
+re-entered after reinstall. On Android, the Play purchase is tied to the Google
+account and can be restored through Google Play; the local trial itself is still
+per installation. If stronger trial enforcement is required, use a store-managed
+trial or a server-side entitlement service — both change the privacy story and
+must be disclosed.
 
 ## 3. Android signing
 
@@ -122,8 +129,8 @@ flutter build windows --release      # run on Windows
 flutter build macos --release        # run on macOS
 ```
 
-Windows, macOS and Android release builds include the 30-day trial gate. Linux
-does not.
+Windows, macOS and Android release builds include the 30-day trial gate. Android
+uses Google Play Billing for its one-time licence; Linux is free.
 
 ### A local Linux build environment
 
