@@ -243,6 +243,14 @@ flutter test --update-goldens tool/screenshot_test.dart
 The script uses the built-in simulator and the original demo artwork. It writes
 English, Bulgarian and mobile-width images into `docs/screenshots/`.
 
+The Google Play listing assets are in `docs/screenshots/play-store/`
+(512 x 512 icon, 1024 x 500 feature graphic, 9:16 phone screenshots and
+optional tablet screenshots). Regenerate the phone screenshots with:
+
+```bash
+flutter test --update-goldens tool/play_store_screenshots_test.dart
+```
+
 ## 10. Before announcing a release
 
 - Replace the default purchase URL or confirm the publisher licence mailbox for
