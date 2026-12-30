@@ -25,8 +25,9 @@ class AppInfo {
   /// Override at build time:
   /// `--dart-define=CARVELOOM_PURCHASE_URL=https://your-checkout.example/...`
   ///
-  /// The default opens the buyer's mail client. It does not transmit data on
-  /// its own.
+  /// Used by the Windows/macOS purchase button. Android uses Google Play
+  /// Billing instead. The default opens the buyer's mail client and does not
+  /// transmit data on its own.
   static const String purchaseUrl = String.fromEnvironment(
     'CARVELOOM_PURCHASE_URL',
     defaultValue:

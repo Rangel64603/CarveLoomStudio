@@ -244,7 +244,11 @@ English, Bulgarian and mobile-width images into `docs/screenshots/`.
 
 ## 10. Before announcing a release
 
-- Replace the default purchase URL or confirm the publisher licence mailbox.
+- Replace the default purchase URL or confirm the publisher licence mailbox for
+  Windows/macOS. For Android, create and activate the one-time in-app product
+  `carveloom_studio_license` in Play Console.
+- Test a Google Play purchase and a restore with license-testing accounts before
+  submitting the Play release for review.
 - Bump `version:` in `pubspec.yaml` and the CI `APP_VERSION`.
 - Rebuild, verify SHA-256 sums, and test on real hardware.
 - Keep the Android keystore and licence seed backed up.

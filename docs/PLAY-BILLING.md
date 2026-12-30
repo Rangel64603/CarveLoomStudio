@@ -43,6 +43,9 @@ it before testing.
 5. Publish the closed-testing release. Install the app from the Play testing
    link, sign in with a tester account and open the licence screen.
 
+If Play Console asks for a payments profile, complete it under **Setup →
+Payments profile** before activating a paid product.
+
 The app shows the local price supplied by Google Play. If the product is not
 available, the licence screen explains that the product is not configured yet.
 

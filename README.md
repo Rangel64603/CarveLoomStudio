@@ -8,7 +8,8 @@ working with other GRBL 1.1-compatible 3-axis controllers.
 It combines a GRBL machine console, a coordinate-aware artwork preview, image
 and Unicode text preparation, a 3D relief workbench and offline licensing in one
 application. Everything runs on your device: there are no accounts, no ads, no
-analytics and no cloud service.
+analytics and no cloud service. On Android, optional licence purchases are
+processed by Google Play.
 
 | Design | 3D Relief |
 |---|---|
