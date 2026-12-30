@@ -223,6 +223,7 @@ checklist below before calling a build fully qualified.
 ## 8. Privacy, safety and declarations
 
 - [docs/legal/privacy-policy.md](legal/privacy-policy.md) (English + Bulgarian)
+- [docs/legal/terms-of-service.md](legal/terms-of-service.md) (English + Bulgarian)
 - [docs/SAFETY.md](SAFETY.md)
 - [THIRD_PARTY_NOTICES.md](../THIRD_PARTY_NOTICES.md)
 - [LICENSE](../LICENSE)

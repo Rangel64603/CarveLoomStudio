@@ -214,7 +214,8 @@ match your machine.
   product/order identifier and purchase date needed to unlock the license.
 - Android cloud backup and device-to-device transfer are disabled.
 
-Read the full [privacy policy](docs/legal/privacy-policy.md) and the
+Read the full [privacy policy](docs/legal/privacy-policy.md), the
+[Terms of Service](docs/legal/terms-of-service.md) and the
 [formal privacy declaration](docs/legal/CarveLoom-Studio-Privacy-Policy-Declaration.pdf).
 
 ## Safety
